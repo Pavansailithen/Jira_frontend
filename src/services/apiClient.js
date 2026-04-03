@@ -1,12 +1,11 @@
 import axios from 'axios';
 
-const FRONTEND_PORT = 5173;
-export const BACKEND_PORT = 8000;
-export const API_PREFIX = '/api';
-export const BACKEND_URL = `http://127.0.0.1:${BACKEND_PORT}`;
+// In production (Vercel), VITE_API_URL = https://jira-backend-hs0z.onrender.com
+// In local dev, falls back to '' so Vite proxy handles routing
+const BASE_URL = import.meta.env.VITE_API_URL || '';
 
 const api = axios.create({
-    baseURL: API_PREFIX,
+    baseURL: BASE_URL,
     headers: {
         'Content-Type': 'application/json',
     },
